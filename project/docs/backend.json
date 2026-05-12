@@ -1,0 +1,48 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user account information, role, and subscription status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "owner", "employee", "inventory_manager"] },
+        "isPro": { "type": "boolean" },
+        "subscriptionType": { "type": "string", "enum": ["Free", "Monthly", "6months", "Yearly"] },
+        "subscriptionStatus": { "type": "string", "enum": ["active", "pending", "inactive"] },
+        "subscriptionExpiresAt": { "type": "string", "format": "date-time" },
+        "shippingRates": { "type": "object" },
+        "returnPolicy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "GlobalConfig": {
+      "title": "Global Config",
+      "description": "Platform-wide settings and broadcasts.",
+      "type": "object",
+      "properties": {
+        "announcement": { "type": "string" },
+        "announcementType": { "type": "string", "enum": ["info", "warning", "success"] },
+        "isMaintenanceMode": { "type": "boolean" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data."
+    },
+    "/config/global": {
+      "schema": "GlobalConfig",
+      "description": "Global application configuration."
+    }
+  }
+}

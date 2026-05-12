@@ -1,0 +1,16 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract dark dashboard visualization",
+      "imageUrl": "https://picsum.photos/seed/orderflow-hero/1200/800",
+      "imageHint": "abstract dashboard"
+    },
+    {
+      "id": "profile-placeholder",
+      "description": "User profile avatar",
+      "imageUrl": "https://picsum.photos/seed/user-1/100/100",
+      "imageHint": "person portrait"
+    }
+  ]
+}
